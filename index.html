@@ -1,80 +1,1249 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>For Agnimitra - A Just-Because Surprise</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Agnimitra — A Little Just-Because Surprise</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root{--ink:#2d2438;--cream:#fffdf5}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,sans-serif;background:repeating-linear-gradient(90deg,#fff9db 0 28px,#fff1b8 28px 56px);overflow-x:hidden}button,input{font:inherit;color:inherit}button{cursor:pointer}
-    main{position:relative;z-index:2;min-height:100vh;display:grid;place-items:center;padding:24px 16px}.card{width:min(680px,100%);background:var(--cream);border:3px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink)}.screen{display:none;animation:pop .35s cubic-bezier(.34,1.56,.64,1)}.screen.active{display:block}
-    .bar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:3px solid var(--ink);border-radius:24px 24px 0 0;background:#ede9fe}.dots{display:flex;gap:7px}.dot{width:12px;height:12px;border:1.5px solid var(--ink);border-radius:50%;background:#fb7185}.dot:nth-child(2){background:#fcd34d}.dot:nth-child(3){background:#6ee7b7}.url{border:1.5px solid var(--ink);background:white;border-radius:20px;padding:4px 12px;font-size:11px}
-    .inner{padding:32px}.center{text-align:center}h1,h2,h3{font-family:Fredoka,sans-serif;margin:8px 0}h1{font-size:clamp(28px,7vw,44px)}h2{font-size:clamp(24px,6vw,36px)}p{line-height:1.6}.muted{color:#64748b}.small{font-size:13px}
-    .lock{width:66px;height:66px;margin:auto;display:grid;place-items:center;border:2px solid var(--ink);border-radius:18px;background:#fef3c7;box-shadow:3px 3px 0 var(--ink);font-size:30px}.field{display:block;text-align:left;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:20px 0 7px}input[type=password],input[type=text]{width:100%;padding:14px 16px;border:2px solid var(--ink);border-radius:16px;background:white;outline:none}input:focus{box-shadow:0 0 0 4px #fef3c7}
-    .check{display:flex;align-items:center;justify-content:space-between;text-align:left;margin-top:14px;padding:12px 14px;border:2px solid var(--ink);border-radius:16px;background:white}.check-left{display:flex;align-items:center;gap:10px}.box{width:24px;height:24px;border:2px solid var(--ink);border-radius:7px;background:white;display:grid;place-items:center}.box.on{background:#a7f3d0}.box.on:after{content:"✓";font-weight:900}
-    .btn{display:inline-block;border:2.5px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:13px 20px;background:white;font-family:Fredoka,sans-serif;font-weight:700;font-size:17px;text-decoration:none;transition:.15s}.btn:hover{transform:translate(-1px,-2px);box-shadow:6px 6px 0 var(--ink)}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.yellow{background:#fde68a}.pink{background:#fecdd3}.green{background:#86efac}.purple{background:#a5b4fc}.rose{background:#fb7185;color:white}.wide{width:100%;margin-top:12px}.feedback{display:none;margin-top:14px;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;font-size:13px}.feedback.show{display:block}.feedback.error{background:#ffe4e6}.feedback.ok{background:#d1fae5}
-    .puppy{width:min(220px,55vw);margin:10px auto;display:block;animation:float 3.6s ease-in-out infinite}.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{border:2.5px solid var(--ink);border-radius:18px;background:white;box-shadow:5px 5px 0 var(--ink);padding:18px 12px;transition:.2s}.tile:hover{transform:translate(-2px,-3px);box-shadow:8px 8px 0 var(--ink)}.tile-icon{width:96px;height:96px;margin:auto;display:grid;place-items:center;border:2px solid var(--ink);border-radius:18px;font-size:48px}.tile:nth-child(1) .tile-icon{background:#fef3c7}.tile:nth-child(2) .tile-icon{background:#ddd6fe}.tile:nth-child(3) .tile-icon{background:#fce7f3}
-    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px}.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.photo{margin:0;padding:10px 10px 14px;border:2px solid var(--ink);border-radius:16px;background:white;box-shadow:4px 4px 0 var(--ink)}.photo img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1.5px solid var(--ink);border-radius:10px}.photo p{font-family:Caveat,cursive;font-size:19px;text-align:center;margin:8px 0 0;line-height:1.1}
-    .letter{background:#fffdf7 repeating-linear-gradient(to bottom,transparent 0 31px,rgba(147,197,253,.45) 31px 32px);border:2px solid var(--ink);border-radius:20px;padding:24px;text-align:left;box-shadow:4px 4px 0 var(--ink)}.letter p{font-family:Caveat,cursive;font-size:25px;line-height:32px;margin:12px 0}.deck{border:2.5px solid var(--ink);border-radius:22px;background:#fde68a;padding:18px;box-shadow:5px 5px 0 var(--ink)}.window{height:94px;margin:16px 0;border:2px solid var(--ink);border-radius:16px;background:#fffdf5;display:flex;align-items:center;justify-content:space-around}.reel{width:58px;height:58px;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center}.reel.left{background:#fecdd3}.reel.right{background:#c7d2fe}.reel:before{content:"";width:22px;height:22px;border:2px solid var(--ink);border-radius:50%;background:white}.reel.spin{animation:spin 1.8s linear infinite}.tape{flex:1;height:10px;margin:0 14px;border:1.5px solid var(--ink);border-radius:20px;background:#444}.video{width:100%;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#111}.video iframe{width:100%;height:100%;border:0}.back{font-size:13px;padding:9px 12px}
-    @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(3deg)}}@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:scale(1)}}@keyframes spin{to{transform:rotate(360deg)}}
-    @media(max-width:700px){.inner{padding:22px 16px}.grid{grid-template-columns:1fr}.tile{display:grid;grid-template-columns:100px 1fr;text-align:left;align-items:center}.photos{grid-template-columns:repeat(2,1fr)}}
+    /* Warm pastel striped scrapbook background */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fff9db;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #fff9db 0px,
+        #fff9db 28px,
+        #fff1b8 28px,
+        #fff1b8 56px
+      );
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .scrapbook-frame {
+      background: #fffdf5;
+      border: 3px solid #2d2438;
+      box-shadow: 8px 8px 0px #2d2438;
+    }
+
+    .scrapbook-card {
+      background: #ffffff;
+      border: 2.5px solid #2d2438;
+      box-shadow: 5px 5px 0px #2d2438;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .scrapbook-card:hover {
+      transform: translate(-2px, -3px) rotate(-0.5deg);
+      box-shadow: 8px 8px 0px #2d2438;
+    }
+
+    .scrapbook-card:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px #2d2438;
+    }
+
+    .playful-btn {
+      border: 2.5px solid #2d2438;
+      box-shadow: 4px 4px 0px #2d2438;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, background-color 0.2s ease;
+    }
+
+    .playful-btn:hover {
+      transform: translate(-1.5px, -2px);
+      box-shadow: 6px 6px 0px #2d2438;
+    }
+
+    .playful-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #2d2438;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(3deg);
+      }
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes spinReel {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .reel-spin {
+      animation: spinReel 2.8s linear infinite;
+    }
+
+    .reel-paused {
+      animation-play-state: paused;
+    }
+
+    /* Lined notebook paper effect for Agnimitra's letter */
+    .notebook-paper {
+      background-color: #fffdf7;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(147, 197, 253, 0.45) 31px,
+        rgba(147, 197, 253, 0.45) 32px
+      );
+    }
   </style>
 </head>
-<body>
-<main>
-  <section class="card screen active" id="passcode">
-    <div class="bar"><div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="url">agnimitra-surprise.justbecause</div><span>✦</span></div>
-    <div class="inner center"><div class="lock">🔒</div><h1>Enter the passcode</h1><p class="muted">A random little surprise made only for Agnimitra ✨</p>
-      <form id="gate"><label class="field" for="code">Secret passcode</label><input id="code" type="password" autocomplete="off" placeholder="Type passcode here...">
-      <div class="check" id="human" role="checkbox" aria-checked="false" tabindex="0"><div class="check-left"><span class="box" id="box"></span><strong>I'm not a robot (I'm Agnimitra!)</strong></div><span>🐾</span></div>
-      <div class="feedback" id="feedback"></div><button class="btn purple wide" type="submit">Unlock Surprise ✨</button><button class="btn yellow wide" type="button" id="quickUnlock">🐾 Tick & Unlock</button></form>
+<body class="text-[#2d2438] antialiased selection:bg-pink-200 selection:text-[#2d2438]">
+  <!-- Decorative floating background stars -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <svg class="animate-float absolute top-8 left-[6%] w-8 h-8 text-amber-400 opacity-85" viewBox="0 0 24 24" fill="currentColor" stroke="#2d2438" stroke-width="1.5">
+      <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+    </svg>
+    <svg class="animate-float absolute top-20 right-[8%] w-7 h-7 text-indigo-400 opacity-80" style="animation-delay: 0.7s;" viewBox="0 0 24 24" fill="currentColor" stroke="#2d2438" stroke-width="1.5">
+      <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+    </svg>
+    <svg class="animate-float bottom-14 left-[10%] w-7 h-7 text-pink-400 opacity-80" style="animation-delay: 1.4s;" viewBox="0 0 24 24" fill="currentColor" stroke="#2d2438" stroke-width="1.5">
+      <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+    </svg>
+    <svg class="animate-float bottom-10 right-[12%] w-9 h-9 text-amber-300 opacity-85" style="animation-delay: 2.1s;" viewBox="0 0 24 24" fill="currentColor" stroke="#2d2438" stroke-width="1.5">
+      <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+    </svg>
+  </div>
+
+  <!-- Top utility bar -->
+  <header class="relative z-10 max-w-4xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between">
+    <div class="inline-flex items-center gap-2 bg-white/90 border-2 border-[#2d2438] rounded-full px-3.5 py-1 text-xs font-semibold shadow-[2px_2px_0px_#2d2438]">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 border border-[#2d2438]"></span>
+      <span>Just-Because Edition • For Agnimitra</span>
     </div>
-  </section>
-  <section class="card screen" id="greeting"><div class="inner center"><span class="btn yellow" style="box-shadow:2px 2px 0 var(--ink);padding:6px 12px;font-size:12px">No special occasion needed • Just you 💛</span>
-    <div class="puppy" style="font-size:145px">🐶💐</div><h1>Hey Agnimitra! I made something for you, <span style="color:#db2777">do you wanna see it?</span></h1>
-    <div class="actions"><button class="btn green" data-go="good">Yes! 💖</button><button class="btn pink" data-go="no">No</button></div></div>
-  </section>
-  <section class="card screen" id="no"><div class="inner center"><div style="font-size:110px">🐶</div><h1>Seriously!? How dare you, hmph 🙄</h1><p>I literally made this just because you're awesome, Agnimitra! Go back and press Yes 💛</p><button class="btn yellow" data-go="greeting">← Go back</button></div></section>
-  <section class="card screen" id="good"><div class="inner center"><div style="font-size:110px">💖</div><h1>That's the spirit!! 🎉</h1><p>Tap below to open your just-because box.</p><button class="btn yellow" data-go="hub">Click ✨</button></div></section>
-  <section class="card screen" id="hub"><div class="inner center"><span class="btn pink" style="box-shadow:2px 2px 0 var(--ink);padding:6px 12px;font-size:12px">Made for Agnimitra • Just Because</span><h1>Click on each item to open</h1><p class="muted">Your snapshots, a note for you, and a song to vibe to.</p>
-    <div class="grid" style="margin-top:20px"><button class="tile" data-go="camera"><span class="tile-icon">📷</span><h3>Camera</h3><p class="small muted">Moments • 7 photos</p></button><button class="tile" data-go="letter"><span class="tile-icon">💌</span><h3>Envelope</h3><p class="small muted">A note for you</p></button><button class="tile" data-go="music"><span class="tile-icon">📼</span><h3>Cassette</h3><p class="small muted">A Short to vibe to</p></button></div></div>
-  </section>
-  <section class="card screen" id="camera"><div class="inner"><div class="topline"><div><span class="small" style="color:#db2777;font-weight:800">CAMERA ROLL</span><h2>Moments of Agnimitra ❤️</h2></div><button class="btn back" data-go="hub">← Back</button></div>
-    <div class="photos">
-      <figure class="photo"><img src="https://i.postimg.cc/FY793cLZ/IMG-20261216-WA0000.jpg" alt="Agnimitra"><p>Classic glasses & calm vibes ✨</p></figure>
-      <figure class="photo"><img src="https://i.postimg.cc/v4cQf9Vv/IMG-20261216-WA0001.jpg" alt="Agnimitra"><p>Out in the golden sunlight ☀️</p></figure>
-      <figure class="photo"><img src="https://i.postimg.cc/ykf1Dnkv/IMG-20261216-WA0002.jpg" alt="Agnimitra"><p>Retro cam & pretty details 🎞️</p></figure>
-      <figure class="photo"><img src="https://i.postimg.cc/KR9G1QR0/IMG-20261216-WA0003.jpg" alt="Agnimitra"><p>Breezy afternoon snapshot 🌸</p></figure>
-      <figure class="photo"><img src="https://i.postimg.cc/fJHzV5Jc/IMG-20261216-WA0004.jpg" alt="Agnimitra"><p>Playful expression & cozy mood 💛</p></figure>
-      <figure class="photo"><img src="https://i.postimg.cc/fVJwmX9q/IMG-20261216-WA0005.jpg" alt="Agnimitra"><p>Soft & sweet everyday moment 🌙</p></figure>
-      <figure class="photo"><img src="https://i.postimg.cc/QH68FSH4/IMG-20261216-WA0006.jpg" alt="Agnimitra"><p>Timeless cam frame 🤍</p></figure>
-    </div></div>
-  </section>
-  <section class="card screen" id="letter"><div class="inner"><div class="topline"><span class="btn pink" style="box-shadow:2px 2px 0 var(--ink);padding:6px 12px;font-size:12px">JUST-BECAUSE NOTE</span><button class="btn back" data-go="hub">← Back</button></div><article class="letter"><h2>Hey Agnimitra ❤️</h2>
-    <p>I honestly don't know how to put into words how grateful I am to have you around. There's no special occasion today—I just wanted to remind you how much you mean to me.</p>
-    <p>Thank you for being warm, genuine, and someone I can always count on. Through all the laughs, random talks, and everyday moments, you make days feel lighter just by being yourself.</p>
-    <p>Never forget how awesome, kind, and appreciated you are. I hope life brings you endless happiness, peace, good health, and reasons to smile.</p><p><strong>Always cheering for you, Agnimitra! ✨</strong></p></article></div>
-  </section>
-  <section class="card screen" id="music"><div class="inner"><div class="topline"><div><span class="small" style="color:#7c3aed;font-weight:800">CASSETTE DECK</span><h2>Soundtrack for Agnimitra 🎧</h2></div><button class="btn back" data-go="hub">← Back</button></div>
-    <div class="deck"><div class="small" style="display:flex;justify-content:space-between"><strong>SIDE A • SHORTS VIBE</strong><span id="status" style="background:white;border:1.5px solid var(--ink);border-radius:20px;padding:3px 8px">Ready</span></div><div class="window"><div class="reel left" id="left"></div><div class="tape"></div><div class="reel right" id="right"></div></div><div class="center"><h3>Picked Track for Agnimitra</h3><p class="small muted">YouTube Short • 8bx2tLSbLm0</p></div>
-      <div class="actions"><button class="btn" id="play" type="button">▶ Play Song</button><a class="btn rose" href="https://youtube.com/shorts/8bx2tLSbLm0?si=X0loMtl699rz4kRW" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div>
-    <div style="margin-top:18px;padding:12px;border:2px solid var(--ink);border-radius:18px;background:white"><div class="video"><iframe id="player" src="https://www.youtube.com/embed/8bx2tLSbLm0?autoplay=1&playsinline=1&rel=0" title="Song for Agnimitra" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div></div>
-  </section>
-</main>
-<script>
-let verified=false,playing=false;
-const screens=[...document.querySelectorAll('.screen')];
-function show(id){screens.forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
-function gate(){const code=document.getElementById('code').value.trim().toLowerCase(),feedback=document.getElementById('feedback');if(!code){feedback.className='feedback show error';feedback.textContent='Type the secret passcode first! Hint: try agni 👀';return}if(code!=='agni'){feedback.className='feedback show error';feedback.textContent='Not quite! Try agni ✨';return}feedback.className='feedback show ok';feedback.textContent='Unlocked! Opening your surprise, Agnimitra... 💖';setTimeout(()=>show('greeting'),350)}
-document.getElementById('gate').addEventListener('submit',e=>{e.preventDefault();gate()});
-function toggleHuman(){verified=!verified;document.getElementById('box').classList.toggle('on',verified);document.getElementById('human').setAttribute('aria-checked',String(verified))}
-document.getElementById('human').addEventListener('click',toggleHuman);document.getElementById('human').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleHuman()}});
-document.getElementById('quickUnlock').addEventListener('click',()=>{if(!verified)toggleHuman();gate()});
-document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>show(el.dataset.go)));
-document.getElementById('play').addEventListener('click',()=>{playing=!playing;document.getElementById('left').classList.toggle('spin',playing);document.getElementById('right').classList.toggle('spin',playing);document.getElementById('play').textContent=playing?'⏸ Pause Song':'▶ Play Song';document.getElementById('status').textContent=playing?'Playing':'Ready';const player=document.getElementById('player');player.src=playing?'https://www.youtube.com/embed/8bx2tLSbLm0?autoplay=1&playsinline=1&rel=0':'https://www.youtube.com/embed/8bx2tLSbLm0?playsinline=1&rel=0'});
-</script>
+
+    <button
+      id="lockBtn"
+      type="button"
+      onclick="lockExperience()"
+      class="hidden items-center gap-1.5 bg-white hover:bg-amber-100 text-[#2d2438] border-2 border-[#2d2438] rounded-full px-3 py-1 text-xs font-semibold shadow-[2px_2px_0px_#2d2438] transition cursor-pointer"
+      title="Lock again"
+    >
+      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <span>Lock</span>
+    </button>
+  </header>
+
+  <!-- Main Stage Container -->
+  <main class="relative z-10 max-w-3xl mx-auto px-4 py-4 sm:py-8 min-h-[calc(100vh-70px)] flex items-center justify-center">
+    <!-- =====================================================================
+         SCREEN 1: PASSCODE GATE SCREEN
+         ===================================================================== -->
+    <section id="screen-passcode" class="w-full max-w-md animate-pop">
+      <div class="scrapbook-frame rounded-3xl overflow-hidden">
+        <div class="bg-[#ede9fe] border-b-[2.5px] border-[#2d2438] px-4 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-rose-400 border border-[#2d2438]"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-300 border border-[#2d2438]"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-300 border border-[#2d2438]"></span>
+          </div>
+          <div class="bg-white border border-[#2d2438] rounded-full px-3 py-0.5 text-[11px] font-medium text-slate-600 truncate max-w-[200px]">
+            agnimitra-surprise.justbecause
+          </div>
+          <span class="text-xs font-bold text-[#2d2438]">✦</span>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="text-center space-y-2">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-200 border-2 border-[#2d2438] shadow-[3px_3px_0px_#2d2438] mx-auto mb-1">
+              <svg class="w-7 h-7 text-[#2d2438]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-[#2d2438]">
+              Enter the passcode to view
+            </h1>
+            <p class="text-sm text-slate-600">
+              A random little surprise made only for Agnimitra ✨
+            </p>
+          </div>
+
+          <form id="passcodeForm" onsubmit="event.preventDefault(); handlePasscodeSubmit(event); return false;" class="space-y-4">
+            <div>
+              <label for="passcodeInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                Secret Passcode
+              </label>
+              <input
+                id="passcodeInput"
+                type="password"
+                autocomplete="off"
+                placeholder="Type passcode here..."
+                class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-[#2d2438] focus:outline-none focus:ring-4 focus:ring-amber-200 text-base font-medium placeholder:text-slate-400"
+              />
+              <p class="mt-1.5 text-xs text-slate-500 flex items-center justify-between">
+                <span>Hint: Short nickname for Agnimitra 👀</span>
+                <button
+                  type="button"
+                  onclick="togglePasscodeVisibility()"
+                  class="underline font-semibold text-indigo-700 hover:text-indigo-900 cursor-pointer"
+                >
+                  Show / Hide
+                </button>
+              </p>
+            </div>
+
+            <!-- BestieCheck verification box -->
+            <div
+              id="bestieCheckBox"
+              onclick="toggleHumanCheck()"
+              role="checkbox"
+              aria-checked="false"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleHumanCheck();}"
+              class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border-2 border-[#2d2438] cursor-pointer select-none hover:bg-amber-50/70 transition"
+            >
+              <div class="flex items-center gap-3">
+                <span
+                  id="humanBox"
+                  class="w-6 h-6 rounded-md bg-white border-2 border-[#2d2438] flex items-center justify-center transition"
+                >
+                  <svg id="humanCheckIcon" class="hidden w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span class="text-sm font-semibold text-[#2d2438]">
+                  I'm not a robot (I'm Agnimitra!)
+                </span>
+              </div>
+              <div class="text-center leading-none">
+                <span class="text-lg">🐾</span>
+                <span class="block text-[9px] font-bold uppercase tracking-tighter text-slate-500">BestieCheck</span>
+              </div>
+            </div>
+
+            <!-- Inline message box (never using alert()) -->
+            <div id="passcodeFeedback" class="hidden rounded-2xl px-4 py-2.5 text-sm font-medium border-2 border-[#2d2438]"></div>
+
+            <button
+              type="submit"
+              class="playful-btn w-full py-3.5 px-6 rounded-2xl bg-indigo-500 hover:bg-indigo-600 text-white font-display font-bold text-lg tracking-wide cursor-pointer"
+            >
+              Unlock Surprise ✨
+            </button>
+
+            <button
+              type="button"
+              onclick="confirmBestieCheckAndUnlock()"
+              class="playful-btn w-full py-2.5 px-4 rounded-2xl bg-amber-200 hover:bg-amber-300 text-[#2d2438] font-display font-bold text-sm cursor-pointer"
+            >
+              🐾 Tick BestieCheck & Unlock
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 2: GREETING PROMPT
+         ===================================================================== -->
+    <section id="screen-greeting" class="hidden w-full max-w-xl animate-pop">
+      <div class="scrapbook-frame rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden">
+        <div aria-hidden="true" class="hidden sm:block absolute -top-6 -left-6 w-28 h-28 rounded-full bg-purple-200/80 border-2 border-[#2d2438]"></div>
+        <div aria-hidden="true" class="hidden sm:block absolute -bottom-8 -right-8 w-32 h-32 rounded-full bg-pink-200/80 border-2 border-[#2d2438]"></div>
+
+        <div class="relative z-10 space-y-6">
+          <div class="inline-block bg-amber-200 border-2 border-[#2d2438] rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider shadow-[2px_2px_0px_#2d2438]">
+            No special occasion needed • Just you 💛
+          </div>
+
+          <!-- Cute Dog Illustration holding a flower bouquet (SVG) -->
+          <div class="mx-auto w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center animate-float">
+            <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-[4px_4px_0px_#2d2438]">
+              <ellipse cx="110" cy="118" rx="54" ry="48" fill="#f6c667" stroke="#2d2438" stroke-width="4" />
+              <path d="M58 98 C34 106, 32 146, 54 152 C66 155, 68 125, 64 106 Z" fill="#dfa23c" stroke="#2d2438" stroke-width="4" />
+              <path d="M162 98 C186 106, 188 146, 166 152 C154 155, 152 125, 156 106 Z" fill="#dfa23c" stroke="#2d2438" stroke-width="4" />
+              <ellipse cx="112" cy="64" rx="56" ry="22" transform="rotate(-8 112 64)" fill="#588157" stroke="#2d2438" stroke-width="4" />
+              <path d="M112 43 L116 34" stroke="#2d2438" stroke-width="4" stroke-linecap="round" />
+              <circle cx="91" cy="112" r="6" fill="#2d2438" />
+              <circle cx="129" cy="112" r="6" fill="#2d2438" />
+              <circle cx="89" cy="110" r="2" fill="#ffffff" />
+              <circle cx="127" cy="110" r="2" fill="#ffffff" />
+              <ellipse cx="79" cy="124" rx="7" ry="4.5" fill="#ff9ebb" opacity="0.85" />
+              <ellipse cx="141" cy="124" rx="7" ry="4.5" fill="#ff9ebb" opacity="0.85" />
+              <ellipse cx="110" cy="123" rx="7" ry="5" fill="#2d2438" />
+              <path d="M98 132 Q110 143 122 132" fill="none" stroke="#2d2438" stroke-width="3.5" stroke-linecap="round" />
+              <g transform="translate(82, 152)">
+                <path d="M28 16 L14 48 L42 48 Z" fill="#f4a261" stroke="#2d2438" stroke-width="3" stroke-linejoin="round" />
+                <circle cx="16" cy="12" r="9" fill="#ff758f" stroke="#2d2438" stroke-width="3" />
+                <circle cx="16" cy="12" r="3" fill="#ffe066" />
+                <circle cx="30" cy="7" r="10" fill="#c77dff" stroke="#2d2438" stroke-width="3" />
+                <circle cx="30" cy="7" r="3.5" fill="#ffe066" />
+                <circle cx="44" cy="13" r="9" fill="#ff9ebb" stroke="#2d2438" stroke-width="3" />
+                <circle cx="44" cy="13" r="3" fill="#ffe066" />
+              </g>
+            </svg>
+          </div>
+
+          <h2 class="font-display text-2xl sm:text-4xl font-bold leading-snug text-[#2d2438]">
+            Hey Agnimitra! I made something for you, <span class="text-pink-600 underline decoration-wavy decoration-amber-400">do you wanna see it?</span>
+          </h2>
+
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <button
+              type="button"
+              onclick="goToScreen('screen-goodgurl')"
+              class="playful-btn px-9 py-3.5 rounded-2xl bg-emerald-400 hover:bg-emerald-500 text-[#2d2438] font-display font-bold text-xl cursor-pointer"
+            >
+              Yes! 💖
+            </button>
+            <button
+              type="button"
+              onclick="goToScreen('screen-no')"
+              class="playful-btn px-8 py-3.5 rounded-2xl bg-rose-200 hover:bg-rose-300 text-[#2d2438] font-display font-bold text-xl cursor-pointer"
+            >
+              No
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 2B: PLAYFUL "NO" REACTION
+         ===================================================================== -->
+    <section id="screen-no" class="hidden w-full max-w-lg animate-pop">
+      <div class="scrapbook-frame rounded-3xl p-6 sm:p-10 text-center space-y-6">
+        <div class="mx-auto w-40 h-40 sm:w-48 sm:h-48 flex items-center justify-center animate-float">
+          <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[4px_4px_0px_#2d2438]">
+            <circle cx="100" cy="108" r="54" fill="#ffffff" stroke="#2d2438" stroke-width="4" />
+            <circle cx="62" cy="82" r="22" fill="#ffffff" stroke="#2d2438" stroke-width="4" />
+            <circle cx="138" cy="82" r="22" fill="#ffffff" stroke="#2d2438" stroke-width="4" />
+            <circle cx="56" cy="118" r="20" fill="#ffffff" stroke="#2d2438" stroke-width="4" />
+            <circle cx="144" cy="118" r="20" fill="#ffffff" stroke="#2d2438" stroke-width="4" />
+            <circle cx="100" cy="106" r="48" fill="#ffffff" />
+            <path d="M74 92 L92 99" stroke="#2d2438" stroke-width="4" stroke-linecap="round" />
+            <path d="M126 92 L108 99" stroke="#2d2438" stroke-width="4" stroke-linecap="round" />
+            <circle cx="83" cy="106" r="5.5" fill="#2d2438" />
+            <circle cx="117" cy="106" r="5.5" fill="#2d2438" />
+            <circle cx="100" cy="116" r="5" fill="#2d2438" />
+            <path d="M90 128 Q100 121 110 128" fill="none" stroke="#2d2438" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M148 48 L156 56 M156 48 L148 56" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-rose-600">
+            SERIOUSLY!? how dare you hmph
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 font-medium">
+            I literally spent time making this just because you're awesome, Agnimitra! Go back and press Yes 🙄💛
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="goToScreen('screen-greeting')"
+          class="playful-btn px-8 py-3.5 rounded-2xl bg-amber-300 hover:bg-amber-400 text-[#2d2438] font-display font-bold text-lg cursor-pointer"
+        >
+          ← Go back
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 2C: TRANSITION SCREEN
+         ===================================================================== -->
+    <section id="screen-goodgurl" class="hidden w-full max-w-lg animate-pop">
+      <div class="scrapbook-frame rounded-3xl p-6 sm:p-10 text-center space-y-6">
+        <div class="mx-auto w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-pink-100 border-[3px] border-[#2d2438] shadow-[4px_4px_0px_#2d2438] flex items-center justify-center animate-float">
+          <svg viewBox="0 0 160 160" class="w-32 h-32">
+            <path
+              d="M80 134 C80 134 24 96 24 58 C24 38 40 24 58 24 C69 24 76 30 80 37 C84 30 91 24 102 24 C120 24 136 38 136 58 C136 96 80 134 80 134 Z"
+              fill="#ff758f"
+              stroke="#2d2438"
+              stroke-width="4"
+            />
+            <circle cx="64" cy="64" r="4.5" fill="#2d2438" />
+            <circle cx="96" cy="64" r="4.5" fill="#2d2438" />
+            <path d="M68 78 Q80 90 92 78" fill="none" stroke="#2d2438" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="space-y-1.5">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#2d2438]">
+            That's the spirit!! 🎉
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600">
+            Tap below to open your just-because box, Agnimitra.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onclick="goToScreen('screen-hub')"
+          class="playful-btn px-10 py-4 rounded-2xl bg-amber-300 hover:bg-amber-400 text-[#2d2438] font-display font-bold text-xl cursor-pointer"
+        >
+          Click ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SCREEN 3: MAIN SURPRISE HUB
+         ===================================================================== -->
+    <section id="screen-hub" class="hidden w-full animate-pop">
+      <div class="scrapbook-frame rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="text-center space-y-2">
+          <span class="inline-block bg-pink-200 border-2 border-[#2d2438] rounded-full px-3.5 py-0.5 text-xs font-bold uppercase tracking-wider">
+            Made for Agnimitra • Just Because
+          </span>
+          <h1 class="font-display text-2xl sm:text-4xl font-bold text-[#2d2438]">
+            Click on each item to open
+          </h1>
+          <p class="text-sm text-slate-600 max-w-md mx-auto">
+            Three little corners of appreciation: your snapshots, a note for you, and a Short to vibe to.
+          </p>
+        </div>
+
+        <!-- 3 Interactive Scrapbook Items -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
+          <!-- Item 1: Camera -->
+          <button
+            type="button"
+            onclick="openSubView('view-camera')"
+            class="scrapbook-card rounded-2xl p-5 flex flex-col items-center text-center gap-3 cursor-pointer group"
+          >
+            <div class="w-24 h-24 rounded-2xl bg-amber-100 border-2 border-[#2d2438] flex items-center justify-center group-hover:bg-amber-200 transition">
+              <svg class="w-14 h-14" viewBox="0 0 80 80">
+                <rect x="10" y="24" width="60" height="38" rx="8" fill="#f6c667" stroke="#2d2438" stroke-width="3.5" />
+                <rect x="24" y="16" width="16" height="8" rx="3" fill="#ff9ebb" stroke="#2d2438" stroke-width="3" />
+                <circle cx="44" cy="43" r="12" fill="#ffffff" stroke="#2d2438" stroke-width="3.5" />
+                <circle cx="44" cy="43" r="6" fill="#6366f1" stroke="#2d2438" stroke-width="2.5" />
+                <circle cx="20" cy="33" r="3" fill="#2d2438" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-bold text-[#2d2438]">Camera</h2>
+              <p class="text-xs font-medium text-slate-600 mt-0.5">Moments • 7 photos</p>
+            </div>
+            <span class="mt-auto inline-block text-xs font-bold bg-amber-200 border border-[#2d2438] rounded-full px-3 py-1">
+              Open Gallery →
+            </span>
+          </button>
+
+          <!-- Item 2: Envelope -->
+          <button
+            type="button"
+            onclick="openSubView('view-letter')"
+            class="scrapbook-card rounded-2xl p-5 flex flex-col items-center text-center gap-3 cursor-pointer group"
+          >
+            <div class="w-24 h-24 rounded-2xl bg-indigo-100 border-2 border-[#2d2438] flex items-center justify-center group-hover:bg-indigo-200 transition">
+              <svg class="w-14 h-14" viewBox="0 0 80 80">
+                <rect x="10" y="22" width="60" height="38" rx="6" fill="#c7d2fe" stroke="#2d2438" stroke-width="3.5" />
+                <path d="M12 25 L40 46 L68 25" fill="none" stroke="#2d2438" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="40" cy="46" r="6.5" fill="#fb7185" stroke="#2d2438" stroke-width="2.5" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-bold text-[#2d2438]">Envelope</h2>
+              <p class="text-xs font-medium text-slate-600 mt-0.5">A note for Agnimitra</p>
+            </div>
+            <span class="mt-auto inline-block text-xs font-bold bg-indigo-200 border border-[#2d2438] rounded-full px-3 py-1">
+              Read Letter →
+            </span>
+          </button>
+
+          <!-- Item 3: Cassette -->
+          <button
+            type="button"
+            onclick="openSubView('view-cassette')"
+            class="scrapbook-card rounded-2xl p-5 flex flex-col items-center text-center gap-3 cursor-pointer group"
+          >
+            <div class="w-24 h-24 rounded-2xl bg-pink-100 border-2 border-[#2d2438] flex items-center justify-center group-hover:bg-pink-200 transition">
+              <svg class="w-14 h-14" viewBox="0 0 80 80">
+                <rect x="9" y="22" width="62" height="38" rx="6" fill="#fbcfe8" stroke="#2d2438" stroke-width="3.5" />
+                <rect x="17" y="29" width="46" height="17" rx="3" fill="#fffdf5" stroke="#2d2438" stroke-width="2.5" />
+                <circle cx="28" cy="37.5" r="5" fill="#fde68a" stroke="#2d2438" stroke-width="2.5" />
+                <circle cx="52" cy="37.5" r="5" fill="#fde68a" stroke="#2d2438" stroke-width="2.5" />
+                <path d="M22 60 L27 52 L53 52 L58 60" fill="#e2e8f0" stroke="#2d2438" stroke-width="2.5" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-display text-lg font-bold text-[#2d2438]">Cassette</h2>
+              <p class="text-xs font-medium text-slate-600 mt-0.5">Short • 8bx2tLSbLm0</p>
+            </div>
+            <span class="mt-auto inline-block text-xs font-bold bg-pink-200 border border-[#2d2438] rounded-full px-3 py-1">
+              Play Vibe →
+            </span>
+          </button>
+        </div>
+
+        <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t-2 border-dashed border-slate-300 text-xs text-slate-600">
+          <span>Tip: Open all three items in any order you like!</span>
+          <button
+            type="button"
+            onclick="goToScreen('screen-greeting')"
+            class="underline font-semibold text-[#2d2438] hover:text-pink-600 cursor-pointer"
+          >
+            Replay greeting
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SUB-VIEW A: CAMERA / SCRAPBOOK GALLERY (7 Photos of Agnimitra)
+         ===================================================================== -->
+    <section id="view-camera" class="hidden w-full animate-pop">
+      <div class="scrapbook-frame rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#2d2438] pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-pink-600">Camera Roll</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#2d2438]">
+              Moments of Agnimitra <span class="text-rose-500">❤️</span>
+            </h2>
+          </div>
+          <button
+            type="button"
+            onclick="goToScreen('screen-hub')"
+            class="playful-btn px-4 py-2 rounded-xl bg-amber-200 hover:bg-amber-300 text-sm font-bold cursor-pointer"
+          >
+            ← Back to items
+          </button>
+        </div>
+
+        <div class="bg-white border-2 border-[#2d2438] rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-[3px_3px_0px_#2d2438]">
+          <div class="flex items-center gap-2.5 text-sm font-medium text-slate-700">
+            <span>🔍</span>
+            <span>Agnimitra • Snapshots (just because)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <label
+              for="localPhotoInput"
+              class="playful-btn px-3 py-1 rounded-full bg-amber-200 hover:bg-amber-300 text-xs font-bold cursor-pointer"
+            >
+              + Swap Photos
+            </label>
+            <input
+              id="localPhotoInput"
+              type="file"
+              accept="image/*"
+              multiple
+              onchange="handleLocalPhotos(event)"
+              class="hidden"
+            />
+            <span class="hidden sm:inline-block text-xs font-bold bg-emerald-200 border border-[#2d2438] rounded-full px-2.5 py-0.5">
+              7 memories
+            </span>
+          </div>
+        </div>
+
+        <div id="photoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Photo 1 -->
+          <figure
+            data-photo-index="0"
+            class="bg-white p-3 pb-4 rounded-2xl border-2 border-[#2d2438] shadow-[4px_4px_0px_#2d2438] hover:-translate-y-1 transition flex flex-col"
+          >
+            <div
+              onclick="openCurrentCardLightbox(this.closest('figure'))"
+              class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-[#2d2438] bg-amber-50 cursor-pointer"
+            >
+              <img
+                id="photoImg0"
+                src="https://i.postimg.cc/FY793cLZ/IMG-20261216-WA0000.jpg"
+                alt="Agnimitra snapshot 1"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, 0)"
+              />
+            </div>
+            <figcaption class="mt-2.5 font-hand text-xl font-bold text-center text-[#2d2438]">
+              Classic glasses & calm vibes ✨
+            </figcaption>
+            <label class="mt-2 self-center px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-[#2d2438] text-[11px] font-bold cursor-pointer">
+              Swap Photo 1
+              <input type="file" accept="image/*" onchange="handleSingleSlotPhoto(event, this.closest('figure'))" class="hidden" />
+            </label>
+          </figure>
+
+          <!-- Photo 2 -->
+          <figure
+            data-photo-index="1"
+            class="bg-white p-3 pb-4 rounded-2xl border-2 border-[#2d2438] shadow-[4px_4px_0px_#2d2438] hover:-translate-y-1 transition flex flex-col"
+          >
+            <div
+              onclick="openCurrentCardLightbox(this.closest('figure'))"
+              class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-[#2d2438] bg-amber-50 cursor-pointer"
+            >
+              <img
+                id="photoImg1"
+                src="https://i.postimg.cc/v4cQf9Vv/IMG-20261216-WA0001.jpg"
+                alt="Agnimitra snapshot 2"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, 1)"
+              />
+            </div>
+            <figcaption class="mt-2.5 font-hand text-xl font-bold text-center text-[#2d2438]">
+              Out in the golden sunlight ☀️
+            </figcaption>
+            <label class="mt-2 self-center px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-[#2d2438] text-[11px] font-bold cursor-pointer">
+              Swap Photo 2
+              <input type="file" accept="image/*" onchange="handleSingleSlotPhoto(event, this.closest('figure'))" class="hidden" />
+            </label>
+          </figure>
+
+          <!-- Photo 3 -->
+          <figure
+            data-photo-index="2"
+            class="bg-white p-3 pb-4 rounded-2xl border-2 border-[#2d2438] shadow-[4px_4px_0px_#2d2438] hover:-translate-y-1 transition flex flex-col"
+          >
+            <div
+              onclick="openCurrentCardLightbox(this.closest('figure'))"
+              class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-[#2d2438] bg-amber-50 cursor-pointer"
+            >
+              <img
+                id="photoImg2"
+                src="https://i.postimg.cc/ykf1Dnkv/IMG-20261216-WA0002.jpg"
+                alt="Agnimitra snapshot 3"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, 2)"
+              />
+            </div>
+            <figcaption class="mt-2.5 font-hand text-xl font-bold text-center text-[#2d2438]">
+              Retro cam & pretty details 🎞️
+            </figcaption>
+            <label class="mt-2 self-center px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-[#2d2438] text-[11px] font-bold cursor-pointer">
+              Swap Photo 3
+              <input type="file" accept="image/*" onchange="handleSingleSlotPhoto(event, this.closest('figure'))" class="hidden" />
+            </label>
+          </figure>
+
+          <!-- Photo 4 -->
+          <figure
+            data-photo-index="3"
+            class="bg-white p-3 pb-4 rounded-2xl border-2 border-[#2d2438] shadow-[4px_4px_0px_#2d2438] hover:-translate-y-1 transition flex flex-col"
+          >
+            <div
+              onclick="openCurrentCardLightbox(this.closest('figure'))"
+              class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-[#2d2438] bg-amber-50 cursor-pointer"
+            >
+              <img
+                id="photoImg3"
+                src="https://i.postimg.cc/KR9G1QR0/IMG-20261216-WA0003.jpg"
+                alt="Agnimitra snapshot 4"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, 3)"
+              />
+            </div>
+            <figcaption class="mt-2.5 font-hand text-xl font-bold text-center text-[#2d2438]">
+              Breezy afternoon snapshot 🌸
+            </figcaption>
+            <label class="mt-2 self-center px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-[#2d2438] text-[11px] font-bold cursor-pointer">
+              Swap Photo 4
+              <input type="file" accept="image/*" onchange="handleSingleSlotPhoto(event, this.closest('figure'))" class="hidden" />
+            </label>
+          </figure>
+
+          <!-- Photo 5 -->
+          <figure
+            data-photo-index="4"
+            class="bg-white p-3 pb-4 rounded-2xl border-2 border-[#2d2438] shadow-[4px_4px_0px_#2d2438] hover:-translate-y-1 transition flex flex-col"
+          >
+            <div
+              onclick="openCurrentCardLightbox(this.closest('figure'))"
+              class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-[#2d2438] bg-amber-50 cursor-pointer"
+            >
+              <img
+                id="photoImg4"
+                src="https://i.postimg.cc/fJHzV5Jc/IMG-20261216-WA0004.jpg"
+                alt="Agnimitra snapshot 5"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, 4)"
+              />
+            </div>
+            <figcaption class="mt-2.5 font-hand text-xl font-bold text-center text-[#2d2438]">
+              Playful expression & cozy mood 💛
+            </figcaption>
+            <label class="mt-2 self-center px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-[#2d2438] text-[11px] font-bold cursor-pointer">
+              Swap Photo 5
+              <input type="file" accept="image/*" onchange="handleSingleSlotPhoto(event, this.closest('figure'))" class="hidden" />
+            </label>
+          </figure>
+
+          <!-- Photo 6 -->
+          <figure
+            data-photo-index="5"
+            class="bg-white p-3 pb-4 rounded-2xl border-2 border-[#2d2438] shadow-[4px_4px_0px_#2d2438] hover:-translate-y-1 transition flex flex-col"
+          >
+            <div
+              onclick="openCurrentCardLightbox(this.closest('figure'))"
+              class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-[#2d2438] bg-amber-50 cursor-pointer"
+            >
+              <img
+                id="photoImg5"
+                src="https://i.postimg.cc/fVJwmX9q/IMG-20261216-WA0005.jpg"
+                alt="Agnimitra snapshot 6"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, 5)"
+              />
+            </div>
+            <figcaption class="mt-2.5 font-hand text-xl font-bold text-center text-[#2d2438]">
+              Soft & sweet everyday moment 🌙
+            </figcaption>
+            <label class="mt-2 self-center px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-[#2d2438] text-[11px] font-bold cursor-pointer">
+              Swap Photo 6
+              <input type="file" accept="image/*" onchange="handleSingleSlotPhoto(event, this.closest('figure'))" class="hidden" />
+            </label>
+          </figure>
+
+          <!-- Photo 7 -->
+          <figure
+            data-photo-index="6"
+            class="bg-white p-3 pb-4 rounded-2xl border-2 border-[#2d2438] shadow-[4px_4px_0px_#2d2438] hover:-translate-y-1 transition flex flex-col"
+          >
+            <div
+              onclick="openCurrentCardLightbox(this.closest('figure'))"
+              class="aspect-[3/4] w-full rounded-xl overflow-hidden border border-[#2d2438] bg-amber-50 cursor-pointer"
+            >
+              <img
+                id="photoImg6"
+                src="https://i.postimg.cc/QH68FSH4/IMG-20261216-WA0006.jpg"
+                alt="Agnimitra snapshot 7"
+                class="w-full h-full object-cover"
+                onerror="handleImageFallback(this, 6)"
+              />
+            </div>
+            <figcaption class="mt-2.5 font-hand text-xl font-bold text-center text-[#2d2438]">
+              Timeless cam frame for Agnimitra 🤍
+            </figcaption>
+            <label class="mt-2 self-center px-3 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-[#2d2438] text-[11px] font-bold cursor-pointer">
+              Swap Photo 7
+              <input type="file" accept="image/*" onchange="handleSingleSlotPhoto(event, this.closest('figure'))" class="hidden" />
+            </label>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SUB-VIEW B: ENVELOPE / LETTER FOR AGNIMITRA
+         ===================================================================== -->
+    <section id="view-letter" class="hidden w-full max-w-2xl animate-pop">
+      <div class="scrapbook-frame rounded-3xl p-5 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="inline-block bg-indigo-200 border-2 border-[#2d2438] rounded-full px-3.5 py-0.5 text-xs font-bold uppercase tracking-wider">
+            Just Because Note
+          </span>
+          <button
+            type="button"
+            onclick="goToScreen('screen-hub')"
+            class="playful-btn px-4 py-2 rounded-xl bg-amber-200 hover:bg-amber-300 text-sm font-bold cursor-pointer"
+          >
+            ← Back to items
+          </button>
+        </div>
+
+        <article class="notebook-paper rounded-2xl border-2 border-[#2d2438] p-6 sm:p-8 shadow-[4px_4px_0px_#2d2438] space-y-4">
+          <h2 class="font-hand text-3xl sm:text-4xl font-bold text-[#2d2438]">
+            Hey Agnimitra ❤️
+          </h2>
+
+          <p class="font-hand text-2xl leading-[32px] text-[#2d2438]">
+            I honestly don't know how to put into words how grateful I am to have you around. There's no special occasion today—I just wanted to remind you how much you mean to me. Thank you for being warm, genuine, and someone I can always count on.
+          </p>
+
+          <p class="font-hand text-2xl leading-[32px] text-[#2d2438]">
+            Through all the laughs, random talks, and everyday moments, you make days feel lighter just by being yourself. I hope life brings you endless happiness, peace, good health, and reasons to smile. Never forget how awesome, kind, and appreciated you are.
+          </p>
+
+          <p class="font-hand text-2xl leading-[32px] text-[#2d2438]">
+            No matter where things go, I'm always rooting for you and grateful for the memories we share. Thank you for making life brighter just because.
+          </p>
+
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <p class="font-hand text-2xl sm:text-3xl font-bold text-pink-600">
+              Always cheering for you, Agnimitra! ✨
+            </p>
+            <div class="inline-flex items-center gap-2 self-start sm:self-auto bg-amber-100 border-2 border-[#2d2438] rounded-2xl px-3 py-1.5">
+              <span class="text-2xl" aria-hidden="true">🐾</span>
+              <span class="font-hand text-xl font-bold">Bestie approved!</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SUB-VIEW C: CASSETTE / MUSIC PLAYER (YouTube Short 8bx2tLSbLm0)
+         ===================================================================== -->
+    <section id="view-cassette" class="hidden w-full max-w-xl animate-pop">
+      <div class="scrapbook-frame rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#2d2438] pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-purple-700">Cassette Deck</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#2d2438]">
+              Soundtrack for Agnimitra 🎧
+            </h2>
+          </div>
+          <button
+            type="button"
+            onclick="goToScreen('screen-hub')"
+            class="playful-btn px-4 py-2 rounded-xl bg-amber-200 hover:bg-amber-300 text-sm font-bold cursor-pointer"
+          >
+            ← Back to items
+          </button>
+        </div>
+
+        <div class="bg-[#fde68a] border-[2.5px] border-[#2d2438] rounded-3xl p-5 shadow-[5px_5px_0px_#2d2438] space-y-4">
+          <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#2d2438]">
+            <span>SIDE A • SHORTS VIBE</span>
+            <span id="cassetteStatus" class="bg-white border border-[#2d2438] rounded-full px-2.5 py-0.5">Ready</span>
+          </div>
+
+          <div class="bg-[#fffdf5] border-2 border-[#2d2438] rounded-2xl p-4 flex items-center justify-around gap-4">
+            <div id="reelLeft" class="reel-spin reel-paused w-14 h-14 rounded-full bg-pink-200 border-[2.5px] border-[#2d2438] flex items-center justify-center">
+              <div class="w-5 h-5 rounded-full bg-[#fffdf5] border-2 border-[#2d2438]"></div>
+            </div>
+            <div class="flex-1 h-3 rounded-full bg-amber-950/80 border border-[#2d2438]"></div>
+            <div id="reelRight" class="reel-spin reel-paused w-14 h-14 rounded-full bg-indigo-200 border-[2.5px] border-[#2d2438] flex items-center justify-center">
+              <div class="w-5 h-5 rounded-full bg-[#fffdf5] border-2 border-[#2d2438]"></div>
+            </div>
+          </div>
+
+          <div class="text-center space-y-1">
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-[#2d2438]">
+              Picked Track for Agnimitra
+            </h3>
+            <p class="text-sm font-semibold text-slate-700">
+              YouTube Short • 8bx2tLSbLm0
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+            <button
+              type="button"
+              id="toggleSpinBtn"
+              onclick="toggleCassetteAnimation()"
+              class="playful-btn w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-white hover:bg-pink-100 text-sm font-bold cursor-pointer"
+            >
+              ▶ Play Song
+            </button>
+
+            <a
+              href="https://youtube.com/shorts/8bx2tLSbLm0?si=gKhH8XroxaoevBew"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="startTapeAnimation()"
+              class="playful-btn w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold text-center"
+            >
+              Watch on YouTube Shorts ↗
+            </a>
+          </div>
+
+          <p id="cassetteAudioStatus" class="text-xs font-semibold text-center text-[#2d2438] bg-white/80 border border-[#2d2438] rounded-xl px-3 py-1.5">
+            YouTube Short (8bx2tLSbLm0) • Tap Play below or tap Watch on YouTube Shorts if audio is muted in embed.
+          </p>
+        </div>
+
+        <!-- Embedded Video Preview -->
+        <div class="bg-white border-2 border-[#2d2438] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Video Preview</span>
+            <span id="audioHintBadge" class="text-xs text-slate-500">Tap Play or unmute video</span>
+          </div>
+          <div class="aspect-video w-full rounded-xl overflow-hidden border-2 border-[#2d2438] bg-slate-900">
+            <iframe
+              id="ytPlayerFrame"
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/8bx2tLSbLm0?autoplay=1&playsinline=1&rel=0"
+              title="YouTube Short 8bx2tLSbLm0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="text-xs text-slate-600 text-center">
+            If YouTube restricts sound inside an embedded frame, tap <strong>Watch on YouTube Shorts ↗</strong> to hear it directly on YouTube.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal for Viewing Agnimitra's Photos Larger -->
+  <div
+    id="photoLightbox"
+    onclick="closeLightbox()"
+    class="hidden fixed inset-0 z-50 bg-black/75 p-4 flex items-center justify-center"
+  >
+    <div
+      onclick="event.stopPropagation()"
+      class="scrapbook-frame max-w-lg w-full rounded-3xl p-4 sm:p-5 space-y-3 animate-pop"
+    >
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-pink-600">Snapshot Preview</span>
+        <button
+          type="button"
+          onclick="closeLightbox()"
+          class="playful-btn px-3 py-1 rounded-xl bg-amber-200 text-xs font-bold cursor-pointer"
+        >
+          Close ✕
+        </button>
+      </div>
+      <div class="max-h-[68vh] overflow-hidden rounded-2xl border-2 border-[#2d2438] bg-slate-100 flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="Expanded photo of Agnimitra" class="max-h-[66vh] w-auto object-contain" />
+      </div>
+      <p id="lightboxCaption" class="font-hand text-2xl font-bold text-center text-[#2d2438]"></p>
+    </div>
+  </div>
+
+  <script>
+    // In-memory application state (never uses blob: or relative URLs that reload frames)
+    let isHumanVerified = false;
+    let isTapeSpinning = false;
+    const activeObjectUrls = [];
+
+    const ALL_SCREENS = [
+      'screen-passcode',
+      'screen-greeting',
+      'screen-no',
+      'screen-goodgurl',
+      'screen-hub',
+      'view-camera',
+      'view-letter',
+      'view-cassette',
+    ];
+
+    const FALLBACK_CARDS = [
+      { label: 'Agnimitra • Photo 1', bg: 'fde68a' },
+      { label: 'Agnimitra • Photo 2', bg: 'fbcfe8' },
+      { label: 'Agnimitra • Photo 3', bg: 'ddd6fe' },
+      { label: 'Agnimitra • Photo 4', bg: 'bae6fd' },
+      { label: 'Agnimitra • Photo 5', bg: 'fecdd3' },
+      { label: 'Agnimitra • Photo 6', bg: 'fed7aa' },
+      { label: 'Agnimitra • Photo 7', bg: 'bbf7d0' },
+    ];
+
+    /**
+     * Clean image fallback handler if an external image fails to load.
+     */
+    function handleImageFallback(imgEl, idx) {
+      if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+      imgEl.dataset.fallbackApplied = '1';
+      const card = FALLBACK_CARDS[idx] || { label: 'Agnimitra', bg: 'fde68a' };
+      imgEl.src = `https://placehold.co/600x800/${card.bg}/2d2438?text=${encodeURIComponent(card.label)}`;
+    }
+
+    /**
+     * Toggles the "I'm not a robot (I'm Agnimitra!)" BestieCheck checkbox UI.
+     */
+    function toggleHumanCheck() {
+      isHumanVerified = !isHumanVerified;
+      const box = document.getElementById('humanBox');
+      const icon = document.getElementById('humanCheckIcon');
+      const checkboxRow = document.getElementById('bestieCheckBox');
+      if (box) {
+        box.classList.toggle('bg-emerald-100', isHumanVerified);
+      }
+      if (icon) {
+        icon.classList.toggle('hidden', !isHumanVerified);
+      }
+      if (checkboxRow) {
+        checkboxRow.setAttribute('aria-checked', String(isHumanVerified));
+      }
+    }
+
+    /**
+     * Toggles password visibility between text and password.
+     */
+    function togglePasscodeVisibility() {
+      const input = document.getElementById('passcodeInput');
+      if (!input) return;
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    /**
+     * Displays a friendly status banner on the passcode screen.
+     */
+    function showPasscodeMessage(message, isError = true) {
+      const el = document.getElementById('passcodeFeedback');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove('hidden', 'bg-rose-100', 'text-rose-800', 'bg-emerald-100', 'text-emerald-800');
+      if (isError) {
+        el.classList.add('bg-rose-100', 'text-rose-800');
+      } else {
+        el.classList.add('bg-emerald-100', 'text-emerald-800');
+      }
+    }
+
+    /**
+     * Validates passcode ("agni", case-insensitive & trimmed) and unlocks in memory.
+     * Works whether BestieCheck is ticked or not, while still supporting BestieCheck interaction.
+     */
+    function handlePasscodeSubmit(event) {
+      if (event && typeof event.preventDefault === 'function') {
+        event.preventDefault();
+      }
+      try {
+        const input = document.getElementById('passcodeInput');
+        const value = (input && typeof input.value === 'string' ? input.value : '').trim().toLowerCase();
+
+        if (!value) {
+          showPasscodeMessage('Type the secret passcode first! Hint: try "agni" 👀', true);
+          return false;
+        }
+
+        if (value !== 'agni') {
+          showPasscodeMessage('Not quite! Try "agni" to unlock Agnimitra\'s surprise ✨', true);
+          return false;
+        }
+
+        const statusNote = isHumanVerified
+          ? 'BestieCheck verified! Opening your surprise, Agnimitra... 💖'
+          : 'Passcode accepted! Opening your surprise, Agnimitra... 💖';
+        showPasscodeMessage(statusNote, false);
+
+        const lockBtn = document.getElementById('lockBtn');
+        if (lockBtn) {
+          lockBtn.classList.remove('hidden');
+          lockBtn.classList.add('inline-flex');
+        }
+
+        goToScreen('screen-greeting');
+      } catch (err) {
+        showPasscodeMessage('Something hiccuped while unlocking. Please try again!', true);
+      }
+      return false;
+    }
+
+    /**
+     * One-tap helper to tick BestieCheck and immediately unlock if passcode is valid.
+     */
+    function confirmBestieCheckAndUnlock() {
+      if (!isHumanVerified) {
+        toggleHumanCheck();
+      }
+      handlePasscodeSubmit(null);
+    }
+
+    /**
+     * Switches visible screen in memory without reloading the frame.
+     */
+    function goToScreen(targetId) {
+      try {
+        ALL_SCREENS.forEach((id) => {
+          const sec = document.getElementById(id);
+          if (sec) sec.classList.add('hidden');
+        });
+        const target = document.getElementById(targetId);
+        if (target) {
+          target.classList.remove('hidden');
+          target.classList.remove('animate-pop');
+          void target.offsetWidth;
+          target.classList.add('animate-pop');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        // Keep UI safe on any scroll or DOM edge case
+      }
+    }
+
+    /**
+     * Opens a specific sub-view inside the surprise experience.
+     */
+    function openSubView(viewId) {
+      goToScreen(viewId);
+    }
+
+    /**
+     * Resets state and returns to the passcode lock screen.
+     */
+    function lockExperience() {
+      isHumanVerified = false;
+      const box = document.getElementById('humanBox');
+      const icon = document.getElementById('humanCheckIcon');
+      const checkboxRow = document.getElementById('bestieCheckBox');
+      if (box) box.classList.remove('bg-emerald-100');
+      if (icon) icon.classList.add('hidden');
+      if (checkboxRow) checkboxRow.setAttribute('aria-checked', 'false');
+
+      const input = document.getElementById('passcodeInput');
+      if (input) input.value = '';
+
+      const feedback = document.getElementById('passcodeFeedback');
+      if (feedback) feedback.classList.add('hidden');
+
+      const lockBtn = document.getElementById('lockBtn');
+      if (lockBtn) {
+        lockBtn.classList.add('hidden');
+        lockBtn.classList.remove('inline-flex');
+      }
+
+      updateCassetteUI(false, 'Ready');
+      goToScreen('screen-passcode');
+    }
+
+    /**
+     * Updates cassette reel animation, play/pause button label, and status text.
+     */
+    function updateCassetteUI(spinning, statusMessage) {
+      isTapeSpinning = Boolean(spinning);
+      const leftReel = document.getElementById('reelLeft');
+      const rightReel = document.getElementById('reelRight');
+      const btn = document.getElementById('toggleSpinBtn');
+      const badge = document.getElementById('cassetteStatus');
+      const statusLine = document.getElementById('cassetteAudioStatus');
+
+      [leftReel, rightReel].forEach((reel) => {
+        if (!reel) return;
+        if (isTapeSpinning) {
+          reel.classList.remove('reel-paused');
+        } else {
+          reel.classList.add('reel-paused');
+        }
+      });
+
+      if (btn) {
+        btn.textContent = isTapeSpinning ? '⏸ Pause Song' : '▶ Play Song';
+      }
+      if (badge) {
+        badge.textContent = isTapeSpinning ? 'Playing' : 'Ready';
+      }
+      if (statusLine && statusMessage) {
+        statusLine.textContent = statusMessage;
+      }
+    }
+
+    /**
+     * Starts spinning cassette reels when opening YouTube Shorts.
+     */
+    function startTapeAnimation() {
+      updateCassetteUI(true, 'Opening YouTube Short (8bx2tLSbLm0)...');
+    }
+
+    /**
+     * Toggles cassette playback state and refreshes the YouTube Short embed.
+     */
+    function toggleCassetteAnimation() {
+      try {
+        const frame = document.getElementById('ytPlayerFrame');
+        if (!isTapeSpinning) {
+          if (frame) {
+            frame.src = 'https://www.youtube.com/embed/8bx2tLSbLm0?autoplay=1&playsinline=1&rel=0';
+          }
+          updateCassetteUI(
+            true,
+            'Playing YouTube Short (8bx2tLSbLm0). If sound is muted in the embed, tap "Watch on YouTube Shorts ↗".'
+          );
+        } else {
+          if (frame) {
+            frame.src = 'https://www.youtube.com/embed/8bx2tLSbLm0?playsinline=1&rel=0';
+          }
+          updateCassetteUI(false, 'Paused.');
+        }
+      } catch (err) {
+        updateCassetteUI(false, 'Tap "Watch on YouTube Shorts ↗" to play with sound.');
+      }
+    }
+
+    /**
+     * Swaps multiple gallery photos using locally selected image files in memory.
+     */
+    function handleLocalPhotos(event) {
+      const files = event && event.target && event.target.files ? Array.from(event.target.files) : [];
+      if (!files.length) return;
+      const cards = Array.from(document.querySelectorAll('#photoGrid > figure'));
+      files.slice(0, cards.length).forEach((file, idx) => {
+        const img = cards[idx] ? cards[idx].querySelector('img') : null;
+        if (img) {
+          const objUrl = URL.createObjectURL(file);
+          activeObjectUrls.push(objUrl);
+          img.dataset.fallbackApplied = '0';
+          img.src = objUrl;
+        }
+      });
+    }
+
+    /**
+     * Swaps a single photo slot using a locally selected image file in memory.
+     */
+    function handleSingleSlotPhoto(event, figureEl) {
+      const file = event && event.target && event.target.files ? event.target.files[0] : null;
+      if (!file || !figureEl) return;
+      const img = figureEl.querySelector('img');
+      if (img) {
+        const objUrl = URL.createObjectURL(file);
+        activeObjectUrls.push(objUrl);
+        img.dataset.fallbackApplied = '0';
+        img.src = objUrl;
+      }
+    }
+
+    /**
+     * Opens the photo lightbox modal with the selected card's image and caption.
+     */
+    function openCurrentCardLightbox(figureEl) {
+      if (!figureEl) return;
+      const img = figureEl.querySelector('img');
+      const caption = figureEl.querySelector('figcaption');
+      const modal = document.getElementById('photoLightbox');
+      const modalImg = document.getElementById('lightboxImg');
+      const modalCaption = document.getElementById('lightboxCaption');
+
+      if (modalImg && img) modalImg.src = img.src;
+      if (modalCaption && caption) modalCaption.textContent = caption.textContent;
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    /**
+     * Closes the photo lightbox modal.
+     */
+    function closeLightbox() {
+      const modal = document.getElementById('photoLightbox');
+      if (modal) modal.classList.add('hidden');
+    }
+  </script>
 </body>
 </html>
