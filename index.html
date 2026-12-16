@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>For Agnimitra - A Just-Because Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@600;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#2d2438;--cream:#fffdf5}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,sans-serif;background:repeating-linear-gradient(90deg,#fff9db 0 28px,#fff1b8 28px 56px);overflow-x:hidden}button,input{font:inherit;color:inherit}button{cursor:pointer}
+    main{position:relative;z-index:2;min-height:100vh;display:grid;place-items:center;padding:24px 16px}.card{width:min(680px,100%);background:var(--cream);border:3px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink)}.screen{display:none;animation:pop .35s cubic-bezier(.34,1.56,.64,1)}.screen.active{display:block}
+    .bar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:3px solid var(--ink);border-radius:24px 24px 0 0;background:#ede9fe}.dots{display:flex;gap:7px}.dot{width:12px;height:12px;border:1.5px solid var(--ink);border-radius:50%;background:#fb7185}.dot:nth-child(2){background:#fcd34d}.dot:nth-child(3){background:#6ee7b7}.url{border:1.5px solid var(--ink);background:white;border-radius:20px;padding:4px 12px;font-size:11px}
+    .inner{padding:32px}.center{text-align:center}h1,h2,h3{font-family:Fredoka,sans-serif;margin:8px 0}h1{font-size:clamp(28px,7vw,44px)}h2{font-size:clamp(24px,6vw,36px)}p{line-height:1.6}.muted{color:#64748b}.small{font-size:13px}
+    .lock{width:66px;height:66px;margin:auto;display:grid;place-items:center;border:2px solid var(--ink);border-radius:18px;background:#fef3c7;box-shadow:3px 3px 0 var(--ink);font-size:30px}.field{display:block;text-align:left;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:20px 0 7px}input[type=password],input[type=text]{width:100%;padding:14px 16px;border:2px solid var(--ink);border-radius:16px;background:white;outline:none}input:focus{box-shadow:0 0 0 4px #fef3c7}
+    .check{display:flex;align-items:center;justify-content:space-between;text-align:left;margin-top:14px;padding:12px 14px;border:2px solid var(--ink);border-radius:16px;background:white}.check-left{display:flex;align-items:center;gap:10px}.box{width:24px;height:24px;border:2px solid var(--ink);border-radius:7px;background:white;display:grid;place-items:center}.box.on{background:#a7f3d0}.box.on:after{content:"✓";font-weight:900}
+    .btn{display:inline-block;border:2.5px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:13px 20px;background:white;font-family:Fredoka,sans-serif;font-weight:700;font-size:17px;text-decoration:none;transition:.15s}.btn:hover{transform:translate(-1px,-2px);box-shadow:6px 6px 0 var(--ink)}.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}.yellow{background:#fde68a}.pink{background:#fecdd3}.green{background:#86efac}.purple{background:#a5b4fc}.rose{background:#fb7185;color:white}.wide{width:100%;margin-top:12px}.feedback{display:none;margin-top:14px;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;font-size:13px}.feedback.show{display:block}.feedback.error{background:#ffe4e6}.feedback.ok{background:#d1fae5}
+    .puppy{width:min(220px,55vw);margin:10px auto;display:block;animation:float 3.6s ease-in-out infinite}.actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{border:2.5px solid var(--ink);border-radius:18px;background:white;box-shadow:5px 5px 0 var(--ink);padding:18px 12px;transition:.2s}.tile:hover{transform:translate(-2px,-3px);box-shadow:8px 8px 0 var(--ink)}.tile-icon{width:96px;height:96px;margin:auto;display:grid;place-items:center;border:2px solid var(--ink);border-radius:18px;font-size:48px}.tile:nth-child(1) .tile-icon{background:#fef3c7}.tile:nth-child(2) .tile-icon{background:#ddd6fe}.tile:nth-child(3) .tile-icon{background:#fce7f3}
+    .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px}.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.photo{margin:0;padding:10px 10px 14px;border:2px solid var(--ink);border-radius:16px;background:white;box-shadow:4px 4px 0 var(--ink)}.photo img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1.5px solid var(--ink);border-radius:10px}.photo p{font-family:Caveat,cursive;font-size:19px;text-align:center;margin:8px 0 0;line-height:1.1}
+    .letter{background:#fffdf7 repeating-linear-gradient(to bottom,transparent 0 31px,rgba(147,197,253,.45) 31px 32px);border:2px solid var(--ink);border-radius:20px;padding:24px;text-align:left;box-shadow:4px 4px 0 var(--ink)}.letter p{font-family:Caveat,cursive;font-size:25px;line-height:32px;margin:12px 0}.deck{border:2.5px solid var(--ink);border-radius:22px;background:#fde68a;padding:18px;box-shadow:5px 5px 0 var(--ink)}.window{height:94px;margin:16px 0;border:2px solid var(--ink);border-radius:16px;background:#fffdf5;display:flex;align-items:center;justify-content:space-around}.reel{width:58px;height:58px;border:3px solid var(--ink);border-radius:50%;display:grid;place-items:center}.reel.left{background:#fecdd3}.reel.right{background:#c7d2fe}.reel:before{content:"";width:22px;height:22px;border:2px solid var(--ink);border-radius:50%;background:white}.reel.spin{animation:spin 1.8s linear infinite}.tape{flex:1;height:10px;margin:0 14px;border:1.5px solid var(--ink);border-radius:20px;background:#444}.video{width:100%;aspect-ratio:16/9;border:2px solid var(--ink);border-radius:16px;overflow:hidden;background:#111}.video iframe{width:100%;height:100%;border:0}.back{font-size:13px;padding:9px 12px}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(3deg)}}@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:scale(1)}}@keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:700px){.inner{padding:22px 16px}.grid{grid-template-columns:1fr}.tile{display:grid;grid-template-columns:100px 1fr;text-align:left;align-items:center}.photos{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+<main>
+  <section class="card screen active" id="passcode">
+    <div class="bar"><div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><div class="url">agnimitra-surprise.justbecause</div><span>✦</span></div>
+    <div class="inner center"><div class="lock">🔒</div><h1>Enter the passcode</h1><p class="muted">A random little surprise made only for Agnimitra ✨</p>
+      <form id="gate"><label class="field" for="code">Secret passcode</label><input id="code" type="password" autocomplete="off" placeholder="Type passcode here...">
+      <div class="check" id="human" role="checkbox" aria-checked="false" tabindex="0"><div class="check-left"><span class="box" id="box"></span><strong>I'm not a robot (I'm Agnimitra!)</strong></div><span>🐾</span></div>
+      <div class="feedback" id="feedback"></div><button class="btn purple wide" type="submit">Unlock Surprise ✨</button><button class="btn yellow wide" type="button" id="quickUnlock">🐾 Tick & Unlock</button></form>
+    </div>
+  </section>
+  <section class="card screen" id="greeting"><div class="inner center"><span class="btn yellow" style="box-shadow:2px 2px 0 var(--ink);padding:6px 12px;font-size:12px">No special occasion needed • Just you 💛</span>
+    <div class="puppy" style="font-size:145px">🐶💐</div><h1>Hey Agnimitra! I made something for you, <span style="color:#db2777">do you wanna see it?</span></h1>
+    <div class="actions"><button class="btn green" data-go="good">Yes! 💖</button><button class="btn pink" data-go="no">No</button></div></div>
+  </section>
+  <section class="card screen" id="no"><div class="inner center"><div style="font-size:110px">🐶</div><h1>Seriously!? How dare you, hmph 🙄</h1><p>I literally made this just because you're awesome, Agnimitra! Go back and press Yes 💛</p><button class="btn yellow" data-go="greeting">← Go back</button></div></section>
+  <section class="card screen" id="good"><div class="inner center"><div style="font-size:110px">💖</div><h1>That's the spirit!! 🎉</h1><p>Tap below to open your just-because box.</p><button class="btn yellow" data-go="hub">Click ✨</button></div></section>
+  <section class="card screen" id="hub"><div class="inner center"><span class="btn pink" style="box-shadow:2px 2px 0 var(--ink);padding:6px 12px;font-size:12px">Made for Agnimitra • Just Because</span><h1>Click on each item to open</h1><p class="muted">Your snapshots, a note for you, and a song to vibe to.</p>
+    <div class="grid" style="margin-top:20px"><button class="tile" data-go="camera"><span class="tile-icon">📷</span><h3>Camera</h3><p class="small muted">Moments • 7 photos</p></button><button class="tile" data-go="letter"><span class="tile-icon">💌</span><h3>Envelope</h3><p class="small muted">A note for you</p></button><button class="tile" data-go="music"><span class="tile-icon">📼</span><h3>Cassette</h3><p class="small muted">A Short to vibe to</p></button></div></div>
+  </section>
+  <section class="card screen" id="camera"><div class="inner"><div class="topline"><div><span class="small" style="color:#db2777;font-weight:800">CAMERA ROLL</span><h2>Moments of Agnimitra ❤️</h2></div><button class="btn back" data-go="hub">← Back</button></div>
+    <div class="photos">
+      <figure class="photo"><img src="https://i.postimg.cc/FY793cLZ/IMG-20261216-WA0000.jpg" alt="Agnimitra"><p>Classic glasses & calm vibes ✨</p></figure>
+      <figure class="photo"><img src="https://i.postimg.cc/v4cQf9Vv/IMG-20261216-WA0001.jpg" alt="Agnimitra"><p>Out in the golden sunlight ☀️</p></figure>
+      <figure class="photo"><img src="https://i.postimg.cc/ykf1Dnkv/IMG-20261216-WA0002.jpg" alt="Agnimitra"><p>Retro cam & pretty details 🎞️</p></figure>
+      <figure class="photo"><img src="https://i.postimg.cc/KR9G1QR0/IMG-20261216-WA0003.jpg" alt="Agnimitra"><p>Breezy afternoon snapshot 🌸</p></figure>
+      <figure class="photo"><img src="https://i.postimg.cc/fJHzV5Jc/IMG-20261216-WA0004.jpg" alt="Agnimitra"><p>Playful expression & cozy mood 💛</p></figure>
+      <figure class="photo"><img src="https://i.postimg.cc/fVJwmX9q/IMG-20261216-WA0005.jpg" alt="Agnimitra"><p>Soft & sweet everyday moment 🌙</p></figure>
+      <figure class="photo"><img src="https://i.postimg.cc/QH68FSH4/IMG-20261216-WA0006.jpg" alt="Agnimitra"><p>Timeless cam frame 🤍</p></figure>
+    </div></div>
+  </section>
+  <section class="card screen" id="letter"><div class="inner"><div class="topline"><span class="btn pink" style="box-shadow:2px 2px 0 var(--ink);padding:6px 12px;font-size:12px">JUST-BECAUSE NOTE</span><button class="btn back" data-go="hub">← Back</button></div><article class="letter"><h2>Hey Agnimitra ❤️</h2>
+    <p>I honestly don't know how to put into words how grateful I am to have you around. There's no special occasion today—I just wanted to remind you how much you mean to me.</p>
+    <p>Thank you for being warm, genuine, and someone I can always count on. Through all the laughs, random talks, and everyday moments, you make days feel lighter just by being yourself.</p>
+    <p>Never forget how awesome, kind, and appreciated you are. I hope life brings you endless happiness, peace, good health, and reasons to smile.</p><p><strong>Always cheering for you, Agnimitra! ✨</strong></p></article></div>
+  </section>
+  <section class="card screen" id="music"><div class="inner"><div class="topline"><div><span class="small" style="color:#7c3aed;font-weight:800">CASSETTE DECK</span><h2>Soundtrack for Agnimitra 🎧</h2></div><button class="btn back" data-go="hub">← Back</button></div>
+    <div class="deck"><div class="small" style="display:flex;justify-content:space-between"><strong>SIDE A • SHORTS VIBE</strong><span id="status" style="background:white;border:1.5px solid var(--ink);border-radius:20px;padding:3px 8px">Ready</span></div><div class="window"><div class="reel left" id="left"></div><div class="tape"></div><div class="reel right" id="right"></div></div><div class="center"><h3>Picked Track for Agnimitra</h3><p class="small muted">YouTube Short • 8bx2tLSbLm0</p></div>
+      <div class="actions"><button class="btn" id="play" type="button">▶ Play Song</button><a class="btn rose" href="https://youtube.com/shorts/8bx2tLSbLm0?si=X0loMtl699rz4kRW" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div>
+    <div style="margin-top:18px;padding:12px;border:2px solid var(--ink);border-radius:18px;background:white"><div class="video"><iframe id="player" src="https://www.youtube.com/embed/8bx2tLSbLm0?autoplay=1&playsinline=1&rel=0" title="Song for Agnimitra" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div></div>
+  </section>
+</main>
+<script>
+let verified=false,playing=false;
+const screens=[...document.querySelectorAll('.screen')];
+function show(id){screens.forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function gate(){const code=document.getElementById('code').value.trim().toLowerCase(),feedback=document.getElementById('feedback');if(!code){feedback.className='feedback show error';feedback.textContent='Type the secret passcode first! Hint: try agni 👀';return}if(code!=='agni'){feedback.className='feedback show error';feedback.textContent='Not quite! Try agni ✨';return}feedback.className='feedback show ok';feedback.textContent='Unlocked! Opening your surprise, Agnimitra... 💖';setTimeout(()=>show('greeting'),350)}
+document.getElementById('gate').addEventListener('submit',e=>{e.preventDefault();gate()});
+function toggleHuman(){verified=!verified;document.getElementById('box').classList.toggle('on',verified);document.getElementById('human').setAttribute('aria-checked',String(verified))}
+document.getElementById('human').addEventListener('click',toggleHuman);document.getElementById('human').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleHuman()}});
+document.getElementById('quickUnlock').addEventListener('click',()=>{if(!verified)toggleHuman();gate()});
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>show(el.dataset.go)));
+document.getElementById('play').addEventListener('click',()=>{playing=!playing;document.getElementById('left').classList.toggle('spin',playing);document.getElementById('right').classList.toggle('spin',playing);document.getElementById('play').textContent=playing?'⏸ Pause Song':'▶ Play Song';document.getElementById('status').textContent=playing?'Playing':'Ready';const player=document.getElementById('player');player.src=playing?'https://www.youtube.com/embed/8bx2tLSbLm0?autoplay=1&playsinline=1&rel=0':'https://www.youtube.com/embed/8bx2tLSbLm0?playsinline=1&rel=0'});
+</script>
+</body>
+</html>
